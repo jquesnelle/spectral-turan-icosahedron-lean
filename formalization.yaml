@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Spectral Consistency and the Spectral Turan Problem for the Regular Icosahedron
+  description: Resolves the spectral Turan problem for the 12-vertex regular icosahedron graph I^12, settling
+    an open problem of Fang, Goryainov, Krotov, Lin, and Zhai. Proves self-containedly for all sufficiently
+    large n that every I^12-free n-vertex graph has adjacency spectral radius at most that of Simonovits's
+    extremal graph J_n = K_2 join T(n-2, 3).
+  authors:
+  - Jeffrey Quesnelle
+  responsible_maintainers:
+  - Jeffrey Quesnelle
+  license: MIT
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C35
+  - 05C50
+  - 05C75
+sources:
+- title: Spectral Consistency and the Spectral Turan Problem for the Regular Icosahedron
+  authors:
+  - Jeffrey Quesnelle
+  type: original-proof
+  id: https://github.com/NousResearch/math-and-science/tree/4b8b4f146622a6a6f1438a64589c05ccb72d5380/spectral_turan_icosahedron
+  relationship: other
+  note: Original proof discovered and formalized autonomously by Hermes Agent (Nous Research) and verified
+    in Lean 4; the companion exposition is published in NousResearch/math-and-science.
+- title: 'The spectral Turan problem: Characterizing spectral-consistent graphs'
+  authors:
+  - Longfei Fang
+  - Sergey Goryainov
+  - Denis Krotov
+  - Huiqiu Lin
+  - Mingqing Zhai
+  id: https://arxiv.org/abs/2508.12070v3
+  type: paper
+  relationship: background
+  note: Poses the spectral Turan / spectral-consistency problem for the regular icosahedron I^12.
+- title: The extremal graph problem of the icosahedron
+  authors:
+  - Miklos Simonovits
+  type: paper
+  relationship: background
+  note: Determines the edge-extremal family EX(n, I^12) = {K_2 join T(n-2, 3)}.
+status:
+  scope: Formally proves SpectralTuranIcosahedron.icosahedron_spectral_turan (the asymptotic Rayleigh-quotient
+    spectral upper bound against extremalIcosa n = K_2 join T(n-2, 3) for all sufficiently large n) together
+    with the internal complete-join structural reduction. Strict secular balancing for isomorphism uniqueness
+    and comparison with EX(n, I^12) are proved in the companion paper; no effective threshold N_0 is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: SpectralTuranIcosahedron.icosahedron_spectral_turan
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: autonomous
+    models:
+    - frontier reasoning models via Hermes Agent
+    framework: Hermes Agent (hermes-proof-finder)
+    tool_setup: 'Autonomous two-phase proof discovery (Phase A cross-model research and adversarial manuscript
+      review; Phase B parallel Lean 4 formalization with warm Lean LSP, lake build, #print axioms, and
+      lake comparator).'
+    cost:
+      hardware: API-only + local workstation for Lean 4 elaboration
+  notes: Discovered and formalized autonomously using Hermes Agent and the open-source hermes-proof-finder
+    plugin (https://github.com/NousResearch/proof-finder). Maintained and verified by Jeffrey Quesnelle
+    (Nous Research).
+fidelity:
+  divergences: Challenge.lean states the asymptotic Rayleigh spectral upper bound; isomorphism uniqueness
+    of the maximizer and spectral consistency via Simonovits's edge-extremal theorem are proved on paper
+    in the companion manuscript.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Hermes Agent (automated cross-model referee)
+  notes: 'Statement-fidelity comparison of Challenge.lean against Companion paper Theorem 1.1 (spectral
+    Turan upper bound for I^12) was performed by Hermes Agent''s automated cross-model referee, separately
+    from (1) the automated companion manuscript review and (2) mechanical Lean 4 verification (lake build,
+    #print axioms, and six-kernel lake comparator --paranoid). No human mathematician has independently
+    audited Challenge.lean line by line against the source problem; Jeffrey Quesnelle oversaw pipeline
+    execution and repository maintenance.'
+alignment:
+  namespace: SpectralTuranIcosahedron
+  statements:
+  - source: Companion paper Theorem 1.1 (spectral Turan upper bound for I^12)
+    lean: SpectralTuranIcosahedron.icosahedron_spectral_turan
+    module: Challenge
+    status: proved
+    note: Verified in Solution.lean against frozen Challenge.lean.
+acknowledgements: Built on Lean 4 and Mathlib4. Produced with Hermes Agent and hermes-proof-finder (Nous
+  Research).
