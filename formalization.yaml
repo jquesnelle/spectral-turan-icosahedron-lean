@@ -2,10 +2,13 @@
 version: v0.4
 project:
   name: Spectral Consistency and the Spectral Turan Problem for the Regular Icosahedron
-  description: Resolves the spectral Turan problem for the 12-vertex regular icosahedron graph I^12, settling
-    an open problem of Fang, Goryainov, Krotov, Lin, and Zhai. Proves self-containedly for all sufficiently
-    large n that every I^12-free n-vertex graph has adjacency spectral radius at most that of Simonovits's
-    extremal graph J_n = K_2 join T(n-2, 3).
+  description: 'Formally proves an eventual spectral upper bound for 12-vertex regular icosahedron
+    (I^12)-free graphs: for all sufficiently large n, every I^12-free n-vertex graph has adjacency
+    Rayleigh-quotient spectral radius at most that of the benchmark graph J_n = K_2 join T(n-2, 3)
+    (SpectralTuranIcosahedron.icosahedron_spectral_turan). Establishing that J_n is I^12-free and
+    characterizing the equality cases to obtain the complete determination of spectral maximizers
+    for the open problem of Fang, Goryainov, Krotov, Lin, and Zhai are carried out in the companion
+    manuscript.'
   authors:
   - Jeffrey Quesnelle
   responsible_maintainers:
