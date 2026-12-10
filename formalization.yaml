@@ -46,7 +46,8 @@ sources:
   - Miklos Simonovits
   type: paper
   relationship: background
-  note: Determines the edge-extremal family EX(n, I^12) = {K_2 join T(n-2, 3)}.
+  note: Determines the unique edge-extremal family EX(n, I^12) = {K_2 join T(n-2, 3)} for all sufficiently
+    large n (the benchmark graph formula itself is defined for every n >= 2).
 status:
   scope: Formally proves SpectralTuranIcosahedron.icosahedron_spectral_turan (the asymptotic Rayleigh-quotient
     spectral upper bound against extremalIcosa n = K_2 join T(n-2, 3) for all sufficiently large n) together

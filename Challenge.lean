@@ -34,7 +34,8 @@ def ContainsIcosahedron {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=
   ∃ f : Fin 12 → Fin n, Function.Injective f ∧
     ∀ a b : Fin 12, icosahedronGraph.Adj a b → G.Adj (f a) (f b)
 
-/-- Simonovits' (1974) unique edge-extremal `I¹²`-free graph `K₂ ∨ T(n-2, 3)` on `Fin n` (for `n ≥ 2`). -/
+/-- The benchmark graph `J_n = K₂ ∨ T(n-2, 3)` on `Fin n` (formula defined for every `n ≥ 2`).
+    By Simonovits (1974), `J_n` is the unique edge-extremal `I¹²`-free graph for all sufficiently large `n`. -/
 def extremalIcosa (n : ℕ) : SimpleGraph (Fin n) where
   Adj u v := u ≠ v ∧ (u.val < 2 ∨ v.val < 2 ∨ (u.val - 2) % 3 ≠ (v.val - 2) % 3)
   symm := ⟨fun _ _ h => ⟨h.1.symm, by
@@ -52,10 +53,12 @@ noncomputable def quadForm {n : ℕ} (G : SimpleGraph (Fin n)) (x : Fin n → �
 def normSq {n : ℕ} (x : Fin n → ℝ) : ℝ :=
   ∑ u : Fin n, (x u) ^ 2
 
-/-- Open Problem of Fang, Goryainov, Krotov, Lin, and Zhai (arXiv:2508.12070v3, Oct 25, 2026, §6):
-    Determine `SPEX(n, I¹²)` for the regular icosahedron `I¹²`. Tests whether `I¹²` is
-    spectral-consistent with Simonovits' unique edge-extremal graph `K₂ ∨ T(n-2, 3)`.
-    Either a proof OR a formal counterexample (proving `I¹²` is not spectral-consistent) settles it! -/
+/-- Eventual spectral upper bound for 12-vertex regular icosahedron (`I¹²`)-free graphs: for all
+    sufficiently large `n`, every `I¹²`-free graph `G` on `Fin n` has adjacency Rayleigh-quotient
+    spectral radius at most that of the benchmark graph `J_n = K₂ ∨ T(n-2, 3)`. Establishing that
+    `J_n` is `I¹²`-free and characterizing the equality cases to obtain the complete determination
+    of `SPEX(n, I¹²)` for the open problem of Fang, Goryainov, Krotov, Lin, and Zhai
+    (arXiv:2508.12070v3, §6) are carried out in the companion manuscript. -/
 theorem icosahedron_spectral_turan :
     ∃ N₀ : ℕ, ∀ n ≥ N₀, ∀ G : SimpleGraph (Fin n), ¬ ContainsIcosahedron G →
       ∀ x : Fin n → ℝ, ∃ y : Fin n → ℝ,
